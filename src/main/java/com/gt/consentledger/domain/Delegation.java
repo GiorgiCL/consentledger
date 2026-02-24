@@ -45,7 +45,6 @@ public class Delegation {
         if (createdAt == null) createdAt = Instant.now();
     }
 
-    // getters/setters
     public Long getId() { return id; }
     public UserAccount getPrincipal() { return principal; }
     public void setPrincipal(UserAccount principal) { this.principal = principal; }
