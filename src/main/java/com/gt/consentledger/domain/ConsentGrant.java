@@ -17,7 +17,7 @@ public class ConsentGrant {
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "record_id", nullable = false, foreignKey = @ForeignKey(name = "fk_grant_record"))
-    private Record record;
+    private LedgerRecord record;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "grantor_id", nullable = false, foreignKey = @ForeignKey(name = "fk_grant_grantor"))
@@ -45,8 +45,8 @@ public class ConsentGrant {
     }
 
     public Long getId() { return id; }
-    public Record getRecord() { return record; }
-    public void setRecord(Record record) { this.record = record; }
+    public LedgerRecord getRecord() { return record; }
+    public void setRecord(LedgerRecord record) { this.record = record; }
     public UserAccount getGrantor() { return grantor; }
     public void setGrantor(UserAccount grantor) { this.grantor = grantor; }
     public UserAccount getGrantee() { return grantee; }

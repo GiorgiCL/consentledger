@@ -1,23 +1,22 @@
 package com.gt.consentledger.domain;
 
 import jakarta.persistence.*;
-
 import java.time.Instant;
 
 @Entity
 @Table(name = "record",
-indexes = @Index(name = "idx_record_owner_id",columnList = "owner_id"))
-public class Record {
+        indexes = @Index(name = "idx_record_owner_id", columnList = "owner_id"))
+public class LedgerRecord {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
-    @ManyToOne(optional = false,fetch = FetchType.LAZY)
-    @JoinColumn(name = "owner_id",nullable = false,foreignKey = @ForeignKey(name = "fk_record_owner"))
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id", nullable = false, foreignKey = @ForeignKey(name = "fk_record_owner"))
     private UserAccount owner;
 
-    @Column(nullable = false,length = 200)
+    @Column(nullable = false, length = 200)
     private String title;
 
     @Enumerated(EnumType.STRING)
@@ -47,4 +46,3 @@ public class Record {
     public void setContent(String content) { this.content = content; }
     public Instant getCreatedAt() { return createdAt; }
 }
-

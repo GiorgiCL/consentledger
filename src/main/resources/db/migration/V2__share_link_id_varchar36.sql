@@ -1,0 +1,1 @@
+ALTER TABLE share_link MODIFY id VARCHAR(36) NOT NULL;

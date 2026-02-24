@@ -13,11 +13,11 @@ public class ShareLink {
 
     @Id
     @Column(length = 36)
-    private String id; // UUID string
+    private String id;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "record_id", nullable = false, foreignKey = @ForeignKey(name = "fk_share_link_record"))
-    private Record record;
+    private LedgerRecord record;
 
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by_id", nullable = false, foreignKey = @ForeignKey(name = "fk_share_link_creator"))
@@ -45,12 +45,10 @@ public class ShareLink {
     void prePersist() {
         if (createdAt == null) createdAt = Instant.now();
     }
-
-    // getters/setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
-    public Record getRecord() { return record; }
-    public void setRecord(Record record) { this.record = record; }
+    public LedgerRecord getRecord() { return record; }
+    public void setRecord(LedgerRecord record) { this.record = record; }
     public UserAccount getCreatedBy() { return createdBy; }
     public void setCreatedBy(UserAccount createdBy) { this.createdBy = createdBy; }
     public byte[] getSecretHash() { return secretHash; }
