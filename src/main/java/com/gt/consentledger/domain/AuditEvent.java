@@ -60,7 +60,6 @@ public class AuditEvent {
         if (timestamp == null) timestamp = Instant.now();
     }
 
-    // getters/setters (minimal)
     public Long getId() { return id; }
     public Instant getTimestamp() { return timestamp; }
     public UserAccount getActor() { return actor; }

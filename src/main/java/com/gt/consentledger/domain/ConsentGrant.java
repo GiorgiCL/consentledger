@@ -2,6 +2,8 @@ package com.gt.consentledger.domain;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "consent_grant",
@@ -27,8 +29,12 @@ public class ConsentGrant {
     @JoinColumn(name = "grantee_user_id", nullable = false, foreignKey = @ForeignKey(name = "fk_grant_grantee"))
     private UserAccount grantee;
 
-    @Column(nullable = false, length = 100)
-    private String permissions;
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "consent_grant_permissions",
+            joinColumns = @JoinColumn(name = "grant_id"))
+    @Enumerated(EnumType.STRING)
+    @Column(name = "permission")
+    private Set<Permission> permissions = new HashSet<>();
 
     @Column(name = "expires_at")
     private Instant expiresAt;
@@ -51,8 +57,8 @@ public class ConsentGrant {
     public void setGrantor(UserAccount grantor) { this.grantor = grantor; }
     public UserAccount getGrantee() { return grantee; }
     public void setGrantee(UserAccount grantee) { this.grantee = grantee; }
-    public String getPermissions() { return permissions; }
-    public void setPermissions(String permissions) { this.permissions = permissions; }
+    public Set<Permission> getPermissions() { return permissions; }
+    public void setPermissions(Set<Permission> permissions) { this.permissions = permissions; }
     public Instant getExpiresAt() { return expiresAt; }
     public void setExpiresAt(Instant expiresAt) { this.expiresAt = expiresAt; }
     public Instant getRevokedAt() { return revokedAt; }

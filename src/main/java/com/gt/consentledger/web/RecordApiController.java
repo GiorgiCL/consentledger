@@ -38,12 +38,12 @@ public class RecordApiController {
 
     @GetMapping("/{id}")
     public RecordMetadataResponse getMetadata(@PathVariable Long id) {
-        return RecordMetadataResponse.from(recordService.getMineOrThrow(id));
+        return RecordMetadataResponse.from(recordService.getMetadata(id));
     }
 
     @GetMapping("/{id}/content")
     public RecordContentResponse getContent(@PathVariable Long id) {
-        return new RecordContentResponse(id, recordService.getMineContent(id));
+        return new RecordContentResponse(id, recordService.getContent(id));
     }
 
     public static class CreateRecordRequest {

@@ -62,3 +62,4 @@ public class Delegation {
     public void setRevokedAt(Instant revokedAt) { this.revokedAt = revokedAt; }
     public Instant getCreatedAt() { return createdAt; }
 }
+

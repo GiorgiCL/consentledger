@@ -5,6 +5,7 @@ import com.gt.consentledger.domain.Sensitivity;
 import com.gt.consentledger.repo.RecordRepository;
 import com.gt.consentledger.security.CurrentUserService;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -49,6 +50,18 @@ public class RecordService {
 
     @Transactional(readOnly = true)
     public String getMineContent(Long recordId) {
+
         return getMineOrThrow(recordId).getContent();
+    }
+    @Transactional(readOnly = true)
+    @PreAuthorize("@authz.canViewMetadata(#recordId)")
+    public LedgerRecord getMetadata(Long recordId) {
+        return records.findById(recordId).orElseThrow();
+    }
+
+    @Transactional(readOnly = true)
+    @PreAuthorize("@authz.canViewContent(#recordId)")
+    public String getContent(Long recordId) {
+        return records.findById(recordId).orElseThrow().getContent();
     }
 }
